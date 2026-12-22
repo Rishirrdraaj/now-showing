@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishi Raaj Das Now Showing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#5a3315 0%,#2a170a 45%,#0c0807 100%) #0c0807;color:#F2EEE6;font-family:'Space Mono',monospace;text-align:center}
+main{max-width:440px;margin:0 auto;padding:36px 20px 48px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1{margin:0;font-size:27px;letter-spacing:.5px}
+.bio{margin:10px 0 0;font-size:13px;line-height:1.7;color:#e6dccb}
+.board{position:relative;margin:34px 0 0;padding:30px 22px;border-radius:18px;background:linear-gradient(#8e1f1f,#4e0e0e);border:4px solid #d9a441;box-shadow:0 0 28px 6px rgba(255,178,36,.45),inset 0 0 30px rgba(0,0,0,.5)}
+.board h2{margin:0;font-family:Limelight,serif;font-weight:400;font-size:clamp(38px,12vw,56px);line-height:1.05;color:#fff4cf;text-shadow:0 0 6px #ffd36b,0 0 18px #ffb224,0 0 38px #ff8a00;animation:hum 4s infinite}
+.bulb{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#7a5620;animation:chase .9s infinite}
+@keyframes chase{0%,33%{background:#fffbe6;box-shadow:0 0 8px 3px #ffc44d}34%,100%{background:#8a6326;box-shadow:none}}
+@keyframes hum{0%,91%,95%,100%{opacity:1}93%{opacity:.82}}
+.reel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/9;margin-top:22px;border-radius:12px;background:#000;border:2px solid #d9a441;box-shadow:5px 5px 0 #8e1f1f;transition:box-shadow .2s,transform .2s}
+.reel:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #8e1f1f,0 0 30px rgba(255,178,36,.55)}
+.reel b{font-size:18px}
+nav{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.t{display:block;padding:19px 14px;border-radius:9px;background:#FFB224;color:#140c04;font-weight:700;font-size:15px;box-shadow:5px 5px 0 #8e1f1f;transition:transform .2s,box-shadow .2s}
+.t:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #8e1f1f,0 0 24px rgba(255,178,36,.6)}
+.social{display:flex;justify-content:center;gap:28px;margin-top:30px;font-size:14px}
+.social a{padding:12px 4px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rishi Raaj Das</h1>
+<p class="bio">Creative Director. Screenwriter.<br>Gen AI Filmmaker.</p>
+<div class="board" id="board"><h2>NOW<br>SHOWING</h2></div>
+<a class="reel" href="https://youtube.com/watch?v=THJWspjSIeM" target="_blank" rel="noopener">
+<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="none" stroke="#FFB224" stroke-width="3"/><path d="M23 18l19 11-19 11z" fill="#FFB224"/></svg>
+<b>COLD OPEN: THE SHOWREEL - NIGHT</b>
+</a>
+<nav aria-label="Work">
+<a class="t" href="https://drive.google.com/drive/folders/12z_uQo1h-7KOnzRCPhiHKgg-wORmt1m8" target="_blank" rel="noopener">INT. WRITING DESK - NIGHT</a>
+<a class="t" href="https://drive.google.com/drive/folders/1SU8TR73gKZoLLh2hR2xXLF9jjfCaJpD7" target="_blank" rel="noopener">INT. GEN AI LAB - DAY</a>
+<a class="t" href="https://drive.google.com/drive/folders/1PLX1kseB3Xg2VJP0XUOKF-NtTiRLxiiL" target="_blank" rel="noopener">EXT. THE AD WORLD - DAY</a>
+<a class="t" href="https://www.linkedin.com/in/rishi-raaj-das-03536415b/" target="_blank" rel="noopener">CUT TO: YOUR MESSAGE ON LINKEDIN - DAY</a>
+</nav>
+<div class="social">
+<a href="https://instagram.com/rishirrdraaj" target="_blank" rel="noopener">Instagram</a>
+<a href="https://linktr.ee/rrd96" target="_blank" rel="noopener">Linktree</a>
+</div>
+</main>
+<script>
+(function(){
+var board=document.getElementById('board'),bulbs=[];
+function lay(){
+bulbs.forEach(function(b){b.remove();});bulbs=[];
+var w=board.clientWidth,h=board.clientHeight,i=12,per=2*(w-2*i+h-2*i),n=Math.round(per/66)*3;
+for(var k=0;k<n;k++){
+var d=k*per/n,x,y,a=w-2*i,c=h-2*i;
+if(d<a){x=i+d;y=i;}else if(d<a+c){x=i+a;y=i+d-a;}else if(d<2*a+c){x=i+a-(d-a-c);y=i+c;}else{x=i;y=i+c-(d-2*a-c);}
+var s=document.createElement('span');s.className='bulb';s.setAttribute('aria-hidden','true');
+s.style.left=x+'px';s.style.top=y+'px';s.style.animationDelay=(-(2-k%3)*0.3)+'s';
+board.appendChild(s);bulbs.push(s);
+}
+}
+lay();addEventListener('resize',lay);
+if(document.fonts)document.fonts.ready.then(lay);
+})();
+</script>
+</body>
+</html>
