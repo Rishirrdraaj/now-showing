@@ -8,29 +8,39 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#5a3315 0%,#2a170a 45%,#0c0807 100%) #0c0807;color:#F2EEE6;font-family:'Space Mono',monospace;text-align:center}
-main{max-width:440px;margin:0 auto;padding:36px 20px 48px}
+main{max-width:440px;margin:0 auto;padding:36px 32px 48px}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1{margin:0;font-size:27px;letter-spacing:.5px}
 .bio{margin:10px 0 0;font-size:13px;line-height:1.7;color:#e6dccb}
 .board{position:relative;margin:34px 0 0;padding:30px 22px;border-radius:18px;background:linear-gradient(#8e1f1f,#4e0e0e);border:4px solid #d9a441;box-shadow:0 0 28px 6px rgba(255,178,36,.45),inset 0 0 30px rgba(0,0,0,.5)}
-.board h2{margin:0;font-family:Limelight,serif;font-weight:400;font-size:clamp(38px,12vw,56px);line-height:1.05;color:#fff4cf;text-shadow:0 0 6px #ffd36b,0 0 18px #ffb224,0 0 38px #ff8a00;animation:hum 4s infinite}
+.board h2{margin:0;font-family:Limelight,serif;font-weight:400;font-size:clamp(36px,11vw,56px);line-height:1.05;color:#fff4cf;text-shadow:0 0 6px #ffd36b,0 0 18px #ffb224,0 0 38px #ff8a00;animation:hum 4s infinite}
 .bulb{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#7a5620;animation:chase .9s infinite}
 @keyframes chase{0%,33%{background:#fffbe6;box-shadow:0 0 8px 3px #ffc44d}34%,100%{background:#8a6326;box-shadow:none}}
 @keyframes hum{0%,91%,95%,100%{opacity:1}93%{opacity:.82}}
 .reel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/9;margin-top:22px;border-radius:12px;background:#000;border:2px solid #d9a441;box-shadow:5px 5px 0 #8e1f1f;transition:box-shadow .2s,transform .2s}
 .reel:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #8e1f1f,0 0 30px rgba(255,178,36,.55)}
-.reel b{font-size:18px}
+.reel b{font-size:16px;padding:0 12px;text-wrap:balance}
 nav{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .t{display:block;padding:19px 14px;border-radius:9px;background:#FFB224;color:#140c04;font-weight:700;font-size:15px;box-shadow:5px 5px 0 #8e1f1f;transition:transform .2s,box-shadow .2s}
 .t:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #8e1f1f,0 0 24px rgba(255,178,36,.6)}
 .social{display:flex;justify-content:center;gap:28px;margin-top:30px;font-size:14px}
 .social a{padding:12px 4px;text-decoration:underline}
+.strip{position:fixed;top:0;bottom:0;width:18px;background:repeating-linear-gradient(#0000 0 6px,#e9dcc0 6px 14px,#0000 14px 22px) center top/8px 22px repeat-y,#070504;border:solid #d9a441;border-width:0 1px;opacity:.85;pointer-events:none;animation:roll 1.4s linear infinite}
+.strip.l{left:4px}.strip.r{right:4px;animation-direction:reverse}
+@keyframes roll{to{background-position:center 22px,0 0}}
+@media (min-width:700px){.strip{width:34px;background-size:14px 22px}.strip.l{left:28px}.strip.r{right:28px}}
+.cam{display:block;width:150px;height:auto;margin:0 auto 14px;filter:drop-shadow(0 0 10px rgba(255,178,36,.45))}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="strip l" aria-hidden="true"></div>
+<div class="strip r" aria-hidden="true"></div>
 <main>
+<svg class="cam" viewBox="0 0 160 118" aria-hidden="true"><g class="spin"><circle cx="46" cy="30" r="26" fill="#1a100a" stroke="#FFB224" stroke-width="3"/><circle cx="46.0" cy="16.5" r="5.2" fill="#2a170a"/><circle cx="57.7" cy="36.8" r="5.2" fill="#2a170a"/><circle cx="34.3" cy="36.8" r="5.2" fill="#2a170a"/><circle cx="46" cy="30" r="3.5" fill="#FFB224"/></g><g class="spin"><circle cx="96" cy="34" r="21" fill="#1a100a" stroke="#FFB224" stroke-width="3"/><circle cx="96.0" cy="23.1" r="4.2" fill="#2a170a"/><circle cx="105.5" cy="39.5" r="4.2" fill="#2a170a"/><circle cx="86.5" cy="39.5" r="4.2" fill="#2a170a"/><circle cx="96" cy="34" r="3.5" fill="#FFB224"/></g><rect x="24" y="56" width="96" height="48" rx="8" fill="#8e1f1f" stroke="#d9a441" stroke-width="3"/><path d="M120 68h12l22-12v48l-22-12h-12z" fill="#1a100a" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="80" r="12" fill="#1a100a" stroke="#FFB224" stroke-width="3"/><circle cx="50" cy="80" r="4" fill="#fff4cf"/><path d="M74 72h32M74 82h32M74 92h20" stroke="#d9a441" stroke-width="3" stroke-linecap="round"/><path d="M62 104l-10 12M82 104l10 12" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/></svg>
 <h1>Rishi Raaj Das</h1>
 <p class="bio">Creative Director. Screenwriter.<br>Gen AI Filmmaker.</p>
 <div class="board" id="board"><h2>NOW<br>SHOWING</h2></div>
